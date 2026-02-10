@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Max Verstappen | F1 Fan Page</title>
+
+<style>
+:root {
+    --primary:#ff1a1a;
+    --secondary:#f1c40f;
+    --dark:#111;
+    --glass: rgba(255,255,255,0.15);
+    --blur: blur(15px);
+    --text-light: #f5f5f5;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body {
+    min-height:100vh;
+    background:#111;
+    color:var(--text-light);
+}
+
+/* NAVBAR */
+nav {
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: var(--blur);
+    z-index:1000;
+}
+
+nav h2 {
+    color: var(--primary);
+}
+
+nav ul {
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+nav ul li {
+    cursor:pointer;
+    position: relative;
+}
+
+nav ul li::after {
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    background: var(--secondary);
+    bottom:-5px;
+    left:0;
+    transition:0.3s;
+}
+
+nav ul li:hover::after {
+    width:100%;
+}
+
+/* HERO */
+.hero {
+    height:100vh;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/4/4f/Max_Verstappen_2022.jpg') center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.hero::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background: rgba(0,0,0,0.6);
+    pointer-events:none;
+}
+
+.hero-content {
+    position:relative;
+    text-align:center;
+    max-width:800px;
+}
+
+.hero-content h1 {
+    font-size:60px;
+    color:var(--primary);
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.hero-content p {
+    font-size:20px;
+    margin-bottom:40px;
+}
+
+.hero-content button {
+    padding:15px 40px;
+    border:none;
+    background: linear-gradient(45deg,var(--primary),var(--secondary));
+    color:white;
+    font-size:18px;
+    border-radius:50px;
+    cursor:pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hero-content button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255,60,60,0.4);
+}
+
+/* STATS CARDS */
+.section {
+    padding:100px 60px;
+    background:#111;
+}
+
+.section h2 {
+    text-align:center;
+    font-size:40px;
+    margin-bottom:60px;
+    color: var(--secondary);
+}
+
+.cards {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+
+.card {
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+.card h3 {
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+.card p {
+    opacity:0.9;
+    font-size:16px;
+}
+
+/* PARALLAX SECTION */
+.parallax {
+    height:50vh;
+    background: url('https://images.unsplash.com/photo-1607074009076-d19f7ce1790e') center/cover fixed;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.parallax h2 {
+    font-size:48px;
+    background: rgba(0,0,0,0.6);
+    padding:30px 60px;
+    border-radius:15px;
+}
+
+/* FOOTER */
+footer {
+    padding:40px;
+    text-align:center;
+    background:#000;
+    font-size:14px;
+    opacity:0.7;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    nav {
+        padding:20px;
+    }
+    .hero-content h1 {
+        font-size:42px;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <h2>Max Verstappen</h2>
+    <ul>
+        <li>Home</li>
+        <li>Stats</li>
+        <li>Gallery</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Max Verstappen</h1>
+        <p>Red Bull Racing F1 Champion | Speed, Skill, Passion</p>
+        <button onclick="alert('GO MAX! 🏎️')">Cheer for Max!</button>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Career Stats</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>🏆 Championships</h3>
+            <p>3-time Formula 1 World Champion (2021, 2022, 2023)</p>
+        </div>
+        <div class="card">
+            <h3>🏁 Race Wins</h3>
+            <p>50+ Grand Prix victories and counting</p>
+        </div>
+        <div class="card">
+            <h3>🥇 Pole Positions</h3>
+            <p>40+ pole positions in Formula 1</p>
+        </div>
+    </div>
+</section>
+
+<section class="parallax">
+    <h2>Fast. Fearless. Verstappen.</h2>
+</section>
+
+<footer>
+    © 2026 Max Verstappen Fan Page • Created with ❤️ by a Red Bull fan
+</footer>
+
+</body>
+</html>
+
